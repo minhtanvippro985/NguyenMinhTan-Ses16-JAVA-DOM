@@ -1,0 +1,164 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 400px;
+  padding: 32px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+input[type="text"]:focus {
+  border-color: #2563eb;
+}
+
+button {
+  padding: 9px 18px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button:hover {
+  background: #1d4ed8;
+  transform: scale(1.1);
+  transition: all 0.2s;
+}
+
+ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+li:hover {
+  color: #2563eb;
+  transition: all 0.25s;
+}
+ul li {
+  padding: 7px 0;
+  font-size: 14px;
+  color: #333;
+  border-bottom: 1px solid #f0f0f0;
+  transform: scale(1.1);
+  transition: all 0.25s;
+}
+
+ul li:last-child {
+  border-bottom: none;
+}
+</style>
+</head>
+<body>
+    <!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>📝 Todo List</h1>
+
+      <div class="input-row">
+        <input type="text" id="taskInput" placeholder="Nhập công việc..." />
+        <button id = "addbutton">Thêm</button>
+      </div>
+
+      <ul id="taskList">
+       
+      </ul>
+    </div>
+  </body>
+</html>
+</body>
+<script>
+    const taskListLement = document.getElementById(`taskList`);
+    const taskInput = document.getElementById(`taskInput`);
+    const addBUTTON = document.getElementById(`addbutton`);
+    let TodoTasks = [
+        {id: 1,
+         name: "Quét Nhà",   
+        },
+        {id: 2,
+         name: "Giặt quần áo",
+        },
+    ];
+
+    function renderTask(){
+        taskListLement.innerHTML = "";
+        TodoTasks.forEach(task =>{
+            taskListLement.innerHTML += ` <li>${task.name}</li>
+        `
+        })
+    }
+
+    document.addEventListener("DOMContentLoaded",renderTask);
+
+
+    function AddTask(){
+        
+        let TaskValue = taskInput.value;
+        if(TaskValue.trim() == "" ){
+            taskInput.value = ""
+            return alert("Vui lòng nhập tên công việc!");
+        }else{
+            let newtask = {
+                id: TodoTasks.length+1,
+                name: TaskValue,
+            };
+            TodoTasks.push(newtask);
+        } 
+        renderTask()
+        taskInput.value = ""
+        
+    }
+    addBUTTON.addEventListener("click",AddTask);
+
+</script>
+</html>
